@@ -1,0 +1,435 @@
+:root {
+  --primary-pink: #ff4d6d;
+  --secondary-pink: #ff758f;
+  --soft-pink: #fff0f3;
+  --deep-pink: #c9184a;
+  --accent-white: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --heading-font: 'Outfit', sans-serif;
+  --romantic-font: 'Dancing Script', cursive;
+}
+
+html {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--soft-pink);
+  color: var(--deep-pink);
+  overflow: hidden;
+}
+
+/* Background ECG Heartbeat Line Effect */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 77, 109, 0.05) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: heartbeat-bg 10s linear infinite;
+  z-index: -2;
+  pointer-events: none;
+}
+
+@keyframes heartbeat-bg {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* --- Start Overlay --- */
+#startOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: white;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #fff0f3 0%, #ffccd5 100%);
+}
+
+.start-content {
+  text-align: center;
+}
+
+.start-content h1 {
+  font-size: 3rem;
+  color: var(--primary-pink);
+  margin-bottom: 20px;
+}
+
+#startBtn {
+  font-size: 5rem;
+  cursor: pointer;
+  animation: pulse-heart 1.5s infinite;
+  transition: transform 0.3s ease;
+  user-select: none;
+}
+
+@keyframes pulse-heart {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.start-content p {
+  margin-top: 15px;
+  font-size: 1.2rem;
+  color: var(--secondary-pink);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.container {
+  height: 100vh;
+  width: 100vw;
+  margin: 0 auto;
+  text-align: center;
+  visibility: hidden;
+  position: relative;
+  overflow: hidden;
+}
+
+.container div.six {
+  top: 5vh;
+  z-index: 10;
+}
+
+.container div.seven,
+.container div.eight {
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+}
+
+.container>div {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 25vh;
+}
+
+.one {
+  font-size: 5rem;
+  font-weight: 600;
+  color: var(--primary-pink);
+}
+
+.one>img {
+  vertical-align: middle;
+  margin-bottom: 20px;
+  max-width: 120px;
+  filter: drop-shadow(0 5px 15px rgba(255, 77, 109, 0.3));
+}
+
+.two {
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--secondary-pink);
+  letter-spacing: 2px;
+}
+
+.three {
+  font-size: 3.5rem;
+  font-family: var(--romantic-font);
+  color: var(--deep-pink);
+}
+
+.four .text-box {
+  width: 85%;
+  max-width: 600px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 30px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(255, 77, 109, 0.1);
+}
+
+.text-box p {
+  margin: 0;
+  text-align: left;
+  line-height: 1.6;
+  font-size: 1.2rem;
+}
+
+.text-box span {
+  visibility: hidden;
+}
+
+.text-box .fake-btn {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  color: #fff;
+  background: var(--primary-pink);
+  padding: 8px 15px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+}
+
+.five p {
+  font-size: 2.5rem;
+  position: absolute;
+  left: 0;
+  right: 0;
+  font-family: var(--romantic-font);
+}
+
+.idea-3 strong {
+  padding: 5px 15px;
+  border-radius: 50px;
+  display: inline-block;
+  background: var(--primary-pink);
+  color: white;
+}
+
+.five .idea-5 {
+  font-size: 4.5rem;
+}
+
+.idea-5 span,
+.idea-6 span,
+.wish-hbd span {
+  display: inline-block;
+}
+
+.idea-6 span {
+  font-size: 12rem;
+  font-weight: 600;
+  color: var(--deep-pink);
+  text-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Section Six: Wishing Page & Photo Frame --- */
+.six {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  visibility: hidden;
+  opacity: 0;
+  z-index: 20;
+}
+
+.wish {
+  position: relative;
+  z-index: 20;
+  padding: 30px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);
+  border-radius: 30px;
+  border: 1px solid var(--glass-border);
+  width: 90%;
+  max-width: 550px;
+  box-shadow: 0 15px 50px rgba(255, 77, 109, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.wish-hbd {
+  font-size: 2.8rem;
+  margin: 0;
+  font-family: var(--heading-font);
+  font-weight: 600;
+  color: var(--deep-pink);
+}
+
+/* Premium Photo Frame INSIDE the card */
+.photo-frame {
+  position: relative;
+  padding: 15px 15px 40px 15px;
+  /* Classic Polaroid style */
+  background: white;
+  border-radius: 4px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  transform: rotate(-1.5deg);
+  margin: 20px auto;
+  width: fit-content;
+  z-index: 50;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: transform 0.4s ease;
+}
+
+.photo-frame:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+.six img.girl-dp {
+  display: block;
+  max-width: 450px;
+  /* Nice big frame as requested */
+  height: auto;
+  border-radius: 2px;
+}
+
+.wish h5 {
+  font-family: var(--romantic-font);
+  font-weight: normal;
+  font-size: 1.8rem;
+  margin: 0;
+  color: var(--primary-pink);
+  line-height: 1.3;
+}
+
+/* --- Section Eight: Simplified Pulses --- */
+.eight svg {
+  width: 50px;
+  position: absolute;
+  visibility: hidden;
+  z-index: -1;
+  fill: var(--primary-pink);
+}
+
+.eight svg:nth-child(1) {
+  top: 20vh;
+  left: 10vw;
+}
+
+.eight svg:nth-child(2) {
+  top: 50vh;
+  left: 80vw;
+}
+
+.eight svg:nth-child(3) {
+  top: 80vh;
+  left: 30vw;
+}
+
+/* --- Proposal Section (Swan) --- */
+.ten {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  top: 0 !important;
+  height: 100vh;
+  width: 100vw;
+  z-index: 100;
+  background: radial-gradient(circle at center, #fff0f3 0%, #ffccd5 100%);
+}
+
+.proposal-container {
+  text-align: center;
+}
+
+.proposal-text {
+  font-size: 3.5rem;
+  font-family: var(--romantic-font);
+  margin-bottom: 40px;
+  color: var(--deep-pink);
+}
+
+.button-group {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  align-items: center;
+  min-height: 250px;
+}
+
+#yesBtn,
+#noBtn {
+  padding: 15px 45px;
+  font-size: 1.6rem;
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+  font-family: var(--heading-font);
+  font-weight: 600;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#yesBtn {
+  background: var(--primary-pink);
+  color: white;
+  box-shadow: 0 10px 25px rgba(255, 77, 109, 0.3);
+  z-index: 1000;
+}
+
+#noBtn {
+  background: white;
+  color: #888;
+  border: 1px solid #ddd;
+}
+
+#specialMessage {
+  padding: 40px;
+  max-width: 500px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(15px);
+  border-radius: 30px;
+  text-align: center;
+}
+
+#specialMessage h2 {
+  font-size: 3.5rem;
+  color: var(--primary-pink);
+  font-family: var(--romantic-font);
+}
+
+#specialMessage p {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  color: var(--deep-pink);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Media Queries */
+@media screen and (max-width: 600px) {
+  .one {
+    font-size: 3rem;
+  }
+
+  .three {
+    font-size: 2rem;
+  }
+
+  .six img.girl-dp {
+    max-width: 220px;
+  }
+
+  .wish-hbd {
+    font-size: 1.8rem;
+  }
+
+  .wish h5 {
+    font-size: 1.4rem;
+  }
+
+  .proposal-text {
+    font-size: 2.2rem;
+  }
+}
